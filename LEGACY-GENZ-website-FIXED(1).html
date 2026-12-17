@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090d">
+<meta name="description" content="LEGACY — It's not just a GC. It's a legacy.">
+<title>LEGACY — The Community</title>
+<style>
+:root{
+ --bg:#09090d;--panel:#12121a;--panel2:#191923;--white:#f7f7fb;--muted:#a4a4b5;
+ --lime:#d7ff3f;--cyan:#54e8ff;--pink:#ff5ca8;--violet:#a98bff;--orange:#ff9d57;
+ --line:rgba(255,255,255,.11);--radius:20px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+#ambient{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}.orb{position:absolute;border-radius:50%;filter:blur(85px);opacity:.16;animation:drift 14s ease-in-out infinite alternate}.orb.one{width:280px;height:280px;background:var(--violet);top:8%;left:-100px}.orb.two{width:320px;height:320px;background:var(--cyan);right:-140px;top:42%;animation-delay:-4s}.orb.three{width:260px;height:260px;background:var(--pink);left:25%;bottom:-150px;animation-delay:-8s}@keyframes drift{to{transform:translate(70px,-45px) scale(1.18)}}
+header{height:76px;position:fixed;z-index:30;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;background:rgba(9,9,13,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.logo{font-weight:1000;letter-spacing:.12em;font-size:18px}.logo b{color:var(--lime)}nav{display:flex;align-items:center;gap:26px}nav a{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:#c5c5d0;transition:.2s}nav a:hover{color:var(--lime)}.nav-join{border:1px solid var(--lime);padding:11px 16px;border-radius:999px;color:var(--lime)}.menu{display:none;color:white;background:none;border:0;font-size:25px}
+.hero{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;text-align:center;padding:130px 20px 85px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(169,139,255,.12),transparent 42%),radial-gradient(ellipse at 80% 20%,rgba(84,232,255,.07),transparent 32%)}
+.hero-inner{position:relative;z-index:2}.micro{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--cyan);font-weight:800}.hero h1{font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;font-size:clamp(5rem,19vw,15rem);line-height:.78;letter-spacing:-.035em;margin:32px 0 26px;text-transform:uppercase;background:linear-gradient(110deg,#fff 8%,var(--lime) 34%,var(--cyan) 60%,var(--pink) 88%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 12px 38px rgba(84,232,255,.13));transform:scaleX(.91)}
+.hero h1 .star{color:var(--pink);-webkit-text-fill-color:var(--pink);font-size:.55em;vertical-align:top}
+.hero-sub{font-size:clamp(12px,2vw,17px);font-weight:900;letter-spacing:.23em;text-transform:uppercase}.hero-sub span{color:var(--lime)}.hero-copy{max-width:550px;margin:22px auto 30px;color:var(--muted);line-height:1.8;font-size:13px}
+.cta{display:inline-flex;align-items:center;gap:14px;padding:15px 23px;border-radius:999px;background:var(--lime);color:#10110a;font-size:11px;letter-spacing:.15em;font-weight:1000;text-transform:uppercase;border:0;cursor:pointer;box-shadow:0 0 35px rgba(215,255,63,.2);transition:.25s}.cta:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 0 45px rgba(215,255,63,.4)}.cta.dark{background:transparent;color:var(--lime);border:1px solid var(--lime);box-shadow:none}.scroll-cue{position:absolute;bottom:26px;color:#777;font-size:9px;letter-spacing:.28em}
+section{position:relative;z-index:1;padding:112px 7vw}.wrap{max-width:1180px;margin:auto}.eyebrow{font-size:10px;color:var(--cyan);font-weight:900;letter-spacing:.3em;text-transform:uppercase;margin-bottom:18px}.headline{font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;text-transform:uppercase;font-size:clamp(3rem,8vw,6.7rem);line-height:.88;letter-spacing:-.025em;margin:0 0 24px}.headline .accent{color:var(--lime)}.headline .pink{color:var(--pink)}.headline .cyan{color:var(--cyan)}.lead{max-width:760px;color:#b5b5c2;font-size:15px;line-height:1.9}.section-top{display:flex;align-items:flex-end;justify-content:space-between;gap:25px}.section-no{font-size:11px;color:#777;letter-spacing:.2em;padding-bottom:10px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:40px}
+.tile{position:relative;text-align:left;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.018));padding:24px;min-height:165px;overflow:hidden;transition:transform .28s,border-color .28s,background .28s;cursor:pointer;color:var(--white)}
+.tile:before{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-70px;bottom:-80px;background:var(--tile-accent,var(--lime));filter:blur(48px);opacity:.18;transition:.3s}.tile:hover{transform:translateY(-7px);border-color:var(--tile-accent,var(--lime));background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.025))}.tile:hover:before{opacity:.38}.tile-icon{display:block;font-size:26px;margin-bottom:21px;color:var(--tile-accent,var(--lime))}.tile h3{font-size:16px;margin:0 0 8px;font-weight:850}.tile p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}.tile .tap{position:absolute;right:20px;top:20px;font-size:10px;color:#777;letter-spacing:.1em}
+.skills{background:linear-gradient(180deg,rgba(169,139,255,.045),transparent 75%);border-block:1px solid rgba(169,139,255,.1)}.skills .tile{--tile-accent:var(--violet)}.gaming .tile{--tile-accent:var(--orange);background:linear-gradient(145deg,rgba(255,157,87,.08),rgba(255,255,255,.018))}
+.chill .tile{--tile-accent:var(--pink)}
+.story-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:8vw;align-items:center}.manifesto{border-radius:26px;padding:38px;background:linear-gradient(145deg,rgba(215,255,63,.11),rgba(84,232,255,.06),rgba(255,92,168,.07));border:1px solid rgba(215,255,63,.23);box-shadow:0 20px 70px rgba(0,0,0,.25)}.manifesto strong{font-family:Impact,Haettenschweiler,sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);line-height:.96;text-transform:uppercase}.manifesto strong span{color:var(--lime)}.manifesto small{display:block;color:#aaa;font-size:10px;letter-spacing:.2em;margin-top:25px}
+.team-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:15px;margin-top:40px}.person{padding:28px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);min-height:220px;transition:.3s;position:relative;overflow:hidden}.person:hover{transform:translateY(-6px)}.person.owner{border:1px solid rgba(215,255,63,.6);background:linear-gradient(145deg,rgba(215,255,63,.15),#14141a 70%);box-shadow:0 0 35px rgba(215,255,63,.08)}.person.admin{border-color:rgba(84,232,255,.3)}.role{font-size:9px;letter-spacing:.23em;text-transform:uppercase;color:var(--lime);font-weight:900}.admin .role{color:var(--cyan)}.person h3{font-size:28px;margin:25px 0 5px;letter-spacing:-.04em}.person.owner h3{font-size:36px;color:var(--lime)}.handle{color:#aaa;font-size:13px}.person a{display:inline-block;margin-top:24px;font-size:10px;letter-spacing:.14em;color:var(--cyan);border-bottom:1px solid rgba(84,232,255,.4);padding-bottom:5px}.person.owner a{color:var(--lime);border-color:rgba(215,255,63,.5)}
+.join{text-align:center;background:radial-gradient(ellipse at 50% 50%,rgba(215,255,63,.1),transparent 55%),radial-gradient(ellipse at 20% 80%,rgba(255,92,168,.08),transparent 35%)}.join .headline{max-width:850px;margin:0 auto 25px}.join .lead{margin:0 auto 30px}
+footer{position:relative;z-index:1;padding:28px 7vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:#858593;font-size:10px;letter-spacing:.13em}footer b{color:var(--lime)}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}.reveal.show{opacity:1;transform:none}
+#cinema{position:fixed;inset:0;z-index:100;background:#07070b;display:none;align-items:center;justify-content:center;overflow:hidden}#cinema.active{display:flex}
+.burst-word{position:absolute;font-family:Impact,Haettenschweiler,sans-serif;font-size:clamp(3rem,11vw,9rem);font-weight:1000;letter-spacing:-.03em;color:var(--lime);opacity:0;white-space:nowrap;text-shadow:0 0 35px rgba(215,255,63,.3);animation:burst 1.15s cubic-bezier(.18,.75,.2,1) forwards}
+@keyframes burst{0%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.35) rotate(var(--rot))}20%{opacity:1}75%{opacity:.9}100%{opacity:0;transform:translate(0,0) scale(1.25) rotate(0)}}
+.loader{position:relative;z-index:3;text-align:center;opacity:0;animation:loaderIn .5s ease 1.35s forwards}.dot-matrix{display:grid;grid-template-columns:repeat(7,7px);gap:8px;justify-content:center;margin:0 auto 24px}.dot-matrix i{width:7px;height:7px;border-radius:50%;background:var(--lime);opacity:.15;animation:pulse .9s ease-in-out infinite alternate}.dot-matrix i:nth-child(3n){animation-delay:.2s}.dot-matrix i:nth-child(2n){animation-delay:.4s}@keyframes pulse{to{opacity:1;box-shadow:0 0 12px var(--lime);transform:scale(1.35)}}@keyframes loaderIn{to{opacity:1}}.loader-title{font-size:10px;color:#aaa;letter-spacing:.3em;text-transform:uppercase}.loader-tag{font-family:Impact,Haettenschweiler,sans-serif;font-size:clamp(1.5rem,5vw,3.4rem);margin-top:14px;text-transform:uppercase}.loader-tag span{color:var(--lime)}.progress{height:2px;width:170px;background:#252530;margin:20px auto 0;overflow:hidden}.progress:after{content:"";display:block;width:45%;height:100%;background:var(--lime);animation:loadbar 1.4s ease-in-out infinite}@keyframes loadbar{from{transform:translateX(-110%)}to{transform:translateX(250%)}}
+
+#joinModal{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:18px;background:rgba(0,0,0,.82);backdrop-filter:blur(13px)}
+#joinModal.open{display:grid}
+.join-form-card{max-height:90vh}
+.join-form{display:grid;gap:15px}
+.join-form label{display:grid;gap:8px;color:#d8d8e2;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.join-form input,.join-form textarea{width:100%;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:#0d0d15;color:#fff;padding:14px;font:inherit;font-size:13px;letter-spacing:normal;text-transform:none;outline:none;resize:vertical}
+.join-form input:focus,.join-form textarea:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(215,255,63,.08)}
+.privacy-note{color:#9999a8;font-size:11px;line-height:1.6;margin:0}
+.form-continue{justify-content:center;width:100%;margin-top:3px}
+
+#rosterModal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:20px;background:rgba(0,0,0,.78);backdrop-filter:blur(12px)}#rosterModal.open{display:grid}.modal-card{width:min(560px,100%);max-height:80vh;overflow:auto;background:#14141d;border:1px solid rgba(215,255,63,.35);border-radius:22px;padding:28px;box-shadow:0 20px 100px rgba(0,0,0,.6)}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.modal-head h3{font-family:Impact,Haettenschweiler,sans-serif;text-transform:uppercase;font-size:35px;margin:0;color:var(--lime)}.close{border:1px solid var(--line);background:#22222d;color:white;border-radius:50%;width:36px;height:36px;cursor:pointer}.modal-sub{font-size:12px;color:var(--muted);line-height:1.6;margin:8px 0 22px}.roster-list{display:grid;gap:9px}.roster-item{padding:13px 15px;background:#1d1d29;border:1px solid rgba(255,255,255,.07);border-radius:12px;font-size:13px;display:flex;justify-content:space-between;gap:10px}.roster-item span:last-child{color:var(--cyan);font-size:10px;letter-spacing:.1em}.empty-roster{border:1px dashed rgba(215,255,63,.35);border-radius:14px;padding:22px;color:#aaa;font-size:13px;line-height:1.7}
+@media(max-width:900px){nav{gap:14px}.grid{grid-template-columns:repeat(2,1fr)}.story-grid{grid-template-columns:1fr;gap:35px}.team-grid{grid-template-columns:1fr 1fr}.person.owner{grid-column:span 2}}
+@media(max-width:650px){header{height:66px;padding:0 5vw}.menu{display:block}nav{display:none;position:absolute;top:66px;left:0;right:0;padding:22px 7vw 27px;background:#0d0d13;border-bottom:1px solid var(--line);align-items:flex-start;flex-direction:column}nav.open{display:flex}.hero{min-height:93svh}.hero h1{font-size:clamp(5rem,21vw,8rem)}section{padding:82px 6vw}.grid{gap:10px}.tile{padding:19px;min-height:170px}.tile h3{font-size:14px}.tile p{font-size:11px}.team-grid{grid-template-columns:1fr}.person.owner{grid-column:auto}.manifesto{padding:27px}footer{flex-direction:column;text-align:center;line-height:1.8}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="ambient"><i class="orb one"></i><i class="orb two"></i><i class="orb three"></i></div>
+<header><a class="logo" href="#home">LEGACY<b>✳</b></a><button class="menu" id="menuBtn" aria-label="Open menu">☰</button><nav id="nav"><a href="#chill">Vibe</a><a href="#skills">Creators</a><a href="#gaming">Gamers</a><a href="#about">Our story</a><a href="#team">The crew</a><a class="nav-join" href="#join">Join ↗</a></nav></header>
+<main>
+<section class="hero" id="home"><div class="hero-inner"><div class="micro">A COMMUNITY BUILT DIFFERENT</div><h1>LEGACY<span class="star">✳</span></h1><div class="hero-sub">NOT JUST A GC. <span>IT'S A LEGACY.</span></div><p class="hero-copy">A place for your people, your passions and your next big idea. One group chat. A thousand ways to belong.</p><button class="cta" id="begin">BEGIN THE EXPERIENCE <span>↗</span></button></div><div class="scroll-cue">SCROLL TO DISCOVER &nbsp; ↓</div></section>
+
+<section class="chill" id="chill"><div class="wrap"><div class="section-top"><div><div class="eyebrow reveal">01 / The community vibe</div><h2 class="headline reveal">FIND YOUR<br><span class="pink">PEOPLE.</span></h2></div><div class="section-no reveal">VIBE CHECK — 001</div></div><p class="lead reveal">Sometimes you just need a place to be unapologetically yourself. Random talks turn into inside jokes, strangers become familiar faces, and little moments become big memories. Late-night chats, daily chaos, laughs and real friendships — there's room for your vibe here.</p><div class="grid" id="chillGrid"></div></div></section>
+
+<section class="skills" id="skills"><div class="wrap"><div class="section-top"><div><div class="eyebrow reveal">02 / Creators & professionals</div><h2 class="headline reveal">MAKE YOUR<br><span class="accent">MOVE.</span></h2></div><div class="section-no reveal">SKILL TREE — 002</div></div><p class="lead reveal">A space where skills meet people. Share what you know, find collaborators, learn something new and turn ideas into opportunities. Tap a category to explore its members.</p><div class="grid" id="skillsGrid"></div></div></section>
+
+<section class="gaming" id="gaming"><div class="wrap"><div class="section-top"><div><div class="eyebrow reveal">03 / Gaming universe</div><h2 class="headline reveal">SAME SQUAD.<br><span class="pink">NEW WORLDS.</span></h2></div><div class="section-no reveal">PLAYER SELECT — 003</div></div><p class="lead reveal">Sweaty ranked sessions or relaxed building nights — every kind of player belongs. Tap a game to see who's in the community and find your next teammate.</p><div class="grid" id="gamesGrid"></div></div></section>
+<section class="join" id="join"><div class="wrap"><div class="eyebrow reveal">06 / Your invite</div><h2 class="headline reveal">YOUR PEOPLE<br>ARE <span class="accent">HERE.</span></h2><p class="lead reveal">Your next friendship, gaming partner, creative collab or unexpected opportunity could start with one click. Come make your mark.</p><button class="cta reveal" id="joinLink" type="button">JOIN THE LEGACY <span>↗</span></button></div></section>
+
+
+<section id="about"><div class="wrap story-grid"><div><div class="eyebrow reveal">04 / The story behind the name</div><h2 class="headline reveal">MORE THAN<br><span class="cyan">A NAME.</span></h2><p class="lead reveal">Every great name begins with an idea. LEGACY started with a vision to build something beyond an ordinary Instagram group chat — a community where friendship, creativity, skills and gaming come together.</p><p class="lead reveal">Founded and led by Ujjwal, LEGACY stands for unity, individuality and growth. We believe your skills, ideas and personality matter. We welcome people who want to connect, create, learn, share and grow. People may forget a conversation, but they remember how a connection made them feel.</p></div><div class="manifesto reveal"><strong>WE DON'T JUST BUILD CONNECTIONS.<br><span>WE BUILD A LEGACY.</span></strong><small>INDORE, MADHYA PRADESH · INDIA</small></div></div></section>
+
+<section id="team" style="background:linear-gradient(180deg,transparent,rgba(84,232,255,.035),transparent);border-block:1px solid rgba(84,232,255,.08)"><div class="wrap"><div class="eyebrow reveal">05 / The people behind it</div><h2 class="headline reveal">THE <span class="accent">CORE</span><br>CREW.</h2><p class="lead reveal">Every community needs people who bring the vision to life. Meet the team building LEGACY.</p><div class="team-grid">
+<article class="person owner reveal"><div class="role">✦ Founder & Owner</div><h3>Ujjwal</h3><div class="handle">@imuzwal</div><a href="https://www.instagram.com/imuzwal/" target="_blank" rel="noopener">OWNER PROFILE ↗</a></article>
+<article class="person admin reveal"><div class="role">✧ Administrator</div><h3>Admin</h3><div class="handle">@error_here_07</div><a href="https://www.instagram.com/error_here_07/" target="_blank" rel="noopener">INSTAGRAM ↗</a></article>
+<article class="person admin reveal"><div class="role">✧ Administrator</div><h3>Admin</h3><div class="handle">@yeager.exe_13</div><a href="https://www.instagram.com/yeager.exe_13/" target="_blank" rel="noopener">INSTAGRAM ↗</a></article>
+</div></div></section>
+
+</main>
+<footer><div>© <span id="year"></span> <b>LEGACY</b> · INDORE, INDIA</div><div>BUILT ON CONNECTION. REMEMBERED AS LEGACY.</div></footer>
+
+<div id="cinema" aria-hidden="true"><div class="loader"><div class="dot-matrix" id="dots"></div><div class="loader-title">LOADING YOUR NEXT CHAPTER</div><div class="loader-tag">IT'S NOT JUST A GC.<br><span>IT'S A LEGACY.</span></div><div class="progress"></div></div></div>
+
+<div id="joinModal" role="dialog" aria-modal="true" aria-labelledby="joinModalTitle">
+  <div class="modal-card join-form-card">
+    <div class="modal-head">
+      <div><h3 id="joinModalTitle">YOUR LEGACY STARTS HERE</h3><div class="modal-sub">A few details before you enter the community.</div></div>
+      <button class="close" id="closeJoin" aria-label="Close">✕</button>
+    </div>
+    <div id="joinStepForm">
+      <form id="joinForm" class="join-form">
+        <label>Your name<input name="name" type="text" placeholder="Your name" maxlength="60" required autocomplete="name"></label>
+        <label>Instagram username<input name="username" type="text" placeholder="@yourusername" maxlength="40" required autocomplete="username"></label>
+        <label>Profession / interests<input name="profession" type="text" placeholder="Editing, gaming, web development..." maxlength="100" required></label>
+        <label>Tell us about yourself<textarea name="about" placeholder="Your interests, skills, games or what brings you here..." maxlength="500" rows="4" required></textarea></label>
+        <p class="privacy-note">Your introduction will be securely submitted to the LEGACY Firebase database so the community team can review it. Do not enter your home address, email, phone number or exact age.</p>
+        <label style="display:flex;grid-template-columns:auto 1fr;align-items:start;gap:10px;letter-spacing:normal;text-transform:none;font-weight:500"><input name="consent" type="checkbox" required style="width:auto;margin-top:2px;accent-color:#d7ff3f"> I agree to submit these details to LEGACY for community membership review.</label>
+        <p id="joinError" class="privacy-note" role="alert" style="color:#ff8b8b" hidden></p>
+        <button class="cta form-continue" id="joinSubmit" type="submit">CONTINUE <span>↗</span></button>
+      </form>
+    </div>
+    <div id="joinStepDone" hidden>
+      <div class="modal-sub">Your intro is ready. Continue to Instagram and use the Join / Request to join option shown in the group.</div>
+      <button class="cta form-continue" id="finalJoinButton" type="button">OPEN INSTAGRAM &amp; JOIN <span>↗</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="rosterModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><div class="modal-head"><div><h3 id="modalTitle">MEMBERS</h3><div class="modal-sub" id="modalSub">Community roster</div></div><button class="close" id="closeModal" aria-label="Close">✕</button></div><div class="roster-list" id="rosterList"></div></div></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+// Firebase connection for LEGACY join requests.
+const firebaseConfig = {
+  apiKey: "AIzaSyCv5iz_LXizpIz-BvtRWBqdkfTnd9pdpSA",
+  authDomain: "legacy-9cbdc.firebaseapp.com",
+  projectId: "legacy-9cbdc",
+  storageBucket: "legacy-9cbdc.firebasestorage.app",
+  messagingSenderId: "168213360224",
+  appId: "1:168213360224:web:80e329bb4c7b19e66cdd05",
+  measurementId: "G-E2Q4HSDY91"
+};
+const firebaseApp = initializeApp(firebaseConfig);
+const db = getFirestore(firebaseApp);
+
+// ====================== LEGACY EASY EDIT CONFIG ======================
+// Add real member names/usernames to the arrays below.
+// Example: { name: "Aarav", username: "@aarav_01" }
+// These lists power the clickable Creator and Gamer category cards.
+const LEGACY_CONFIG = {
+  title: "LEGACY — The Community",
+  joinInvitationUrl: "https://ig.me/j/88jaXTtmcOackUVR/", // Private invite destination; never displayed as text.
+  owner: { name: "Ujjwal", username: "@imuzwal", instagram: "https://www.instagram.com/imuzwal/" },
+  admins: [
+    { name: "Admin", username: "@error_here_07", instagram: "https://www.instagram.com/error_here_07/" },
+    { name: "Admin", username: "@yeager.exe_13", instagram: "https://www.instagram.com/yeager.exe_13/" }
+  ],
+  chill: [
+    { icon:"♡", title:"Real friendships", desc:"Meet people who turn a group chat into a familiar place.", roster:[] },
+    { icon:"✦", title:"Daily chaos", desc:"Memes, random talks, jokes and everyday entertainment.", roster:[] },
+    { icon:"◎", title:"Meet new people", desc:"New faces, fresh perspectives and connections across India.", roster:[] },
+    { icon:"☾", title:"Late-night talks", desc:"The best conversations never need a schedule.", roster:[] },
+    { icon:"⌁", title:"Share your world", desc:"Talk about your interests, experiences and ideas.", roster:[] },
+    { icon:"＋", title:"A place to belong", desc:"Bring your personality. There's space for your vibe.", roster:[] }
+  ],
+  professionals: [
+    { icon:"◩", title:"Video Editors", desc:"Cuts, transitions, reels and visual storytelling.", roster:[] },
+    { icon:"✧", title:"Graphic Designers", desc:"Branding, posters and visuals with personality.", roster:[] },
+    { icon:"⌘", title:"Web Developers", desc:"Build websites and digital experiences.", roster:[] },
+    { icon:"▣", title:"App Developers", desc:"Create apps, tools and mobile experiences.", roster:[] },
+    { icon:"⌂", title:"AutoCAD Designers", desc:"Technical drawings, plans and precision design.", roster:[] },
+    { icon:"✺", title:"AI Engineers", desc:"Explore intelligent tools and emerging tech.", roster:[] },
+    { icon:"</>", title:"Programmers", desc:"Code, solve problems and build cool things.", roster:[] },
+    { icon:"▤", title:"Content Creators", desc:"Make content, tell stories and grow an audience.", roster:[] },
+    { icon:"✷", title:"Digital Creators", desc:"Experiment across the digital creative space.", roster:[] },
+    { icon:"＋", title:"Other Professionals", desc:"Every skill has value. Add your own category.", roster:[] }
+  ],
+  games: [
+    { icon:"🔥", title:"Free Fire Players", desc:"Find teammates, squads and fellow survivors.", roster:[] },
+    { icon:"⛏", title:"Minecraft Players", desc:"Builders, explorers and redstone minds.", roster:[] },
+    { icon:"⚡", title:"Fortnite Players", desc:"Creative modes, battle royale and squad plays.", roster:[] },
+    { icon:"▦", title:"Roblox Players", desc:"Discover experiences and play together.", roster:[] },
+    { icon:"🎮", title:"Other Gamers", desc:"Whatever your game, find your people here.", roster:[] }
+  ],
+  animation: { introWords: 14, introDurationMs: 3900 },
+  colors: { background:"#09090d", lime:"#d7ff3f", cyan:"#54e8ff", pink:"#ff5ca8", violet:"#a98bff", orange:"#ff9d57" }
+};
+// ==================== END CONFIG — EDIT ABOVE ====================
+
+document.title = LEGACY_CONFIG.title;
+document.getElementById("year").textContent = new Date().getFullYear();
+
+
+// Navigation for small screens
+const nav = document.getElementById("nav");
+document.getElementById("menuBtn").addEventListener("click",()=>nav.classList.toggle("open"));
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+
+// Create category tiles. Clicking any category opens its member roster.
+function renderTiles(targetId, items, type) {
+  const host = document.getElementById(targetId);
+  items.forEach((item,index)=>{
+    const button=document.createElement("button");
+    button.type="button";button.className="tile reveal";
+    button.innerHTML=`<span class="tap">VIEW MEMBERS ↗</span><span class="tile-icon">${item.icon}</span><h3>${item.title}</h3><p>${item.desc}</p>`;
+    button.addEventListener("click",()=>openRoster(item,type));
+    host.appendChild(button);
+  });
+}
+renderTiles("chillGrid",LEGACY_CONFIG.chill,"Community");
+renderTiles("skillsGrid",LEGACY_CONFIG.professionals,"Creator / Professional");
+renderTiles("gamesGrid",LEGACY_CONFIG.games,"Gaming");
+
+// Member roster modal
+const modal=document.getElementById("rosterModal");
+function openRoster(item,type){
+  document.getElementById("modalTitle").textContent=item.title;
+  document.getElementById("modalSub").textContent=type+" · LEGACY community members";
+  const list=document.getElementById("rosterList");list.innerHTML="";
+  if(item.roster && item.roster.length){
+    item.roster.forEach(member=>{
+      const row=document.createElement("div");row.className="roster-item";
+      const name=document.createElement("span");name.textContent=member.name||member.username||"Member";
+      const username=document.createElement("span");username.textContent=member.username||"LEGACY MEMBER";
+      row.append(name,username);list.appendChild(row);
+    });
+  }else{
+    const empty=document.createElement("div");empty.className="empty-roster";
+    empty.textContent="No members added to this list yet. Add names or Instagram usernames in LEGACY_CONFIG to show the roster here. This category is ready for your community members.";
+    list.appendChild(empty);
+  }
+  modal.classList.add("open");document.body.style.overflow="hidden";
+}
+function closeRoster(){modal.classList.remove("open");document.body.style.overflow=""}
+document.getElementById("closeModal").addEventListener("click",closeRoster);
+modal.addEventListener("click",e=>{if(e.target===modal)closeRoster()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeRoster();closeCinema()}});
+
+// Join flow: form -> full-screen LEGACY loading -> final Instagram join button.
+// This static HTML has no backend: answers are NOT sent to or stored for the owner.
+const joinModal = document.getElementById("joinModal");
+const joinStepForm = document.getElementById("joinStepForm");
+const joinStepDone = document.getElementById("joinStepDone");
+function resetJoinFlow(){joinStepForm.hidden=false;joinStepDone.hidden=true;document.getElementById("joinForm").reset()}
+document.getElementById("joinLink").addEventListener("click",()=>{
+  resetJoinFlow();joinModal.classList.add("open");document.body.style.overflow="hidden";
+});
+function closeJoinModal(){joinModal.classList.remove("open");document.body.style.overflow=""}
+document.getElementById("closeJoin").addEventListener("click",closeJoinModal);
+joinModal.addEventListener("click",e=>{if(e.target===joinModal)closeJoinModal()});
+document.getElementById("joinForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const form=e.currentTarget;
+  if(!form.reportValidity())return;
+  const submitButton=document.getElementById("joinSubmit");
+  const errorBox=document.getElementById("joinError");
+  const values=new FormData(form);
+  errorBox.hidden=true;
+  submitButton.disabled=true;
+  submitButton.textContent="SAVING...";
+  try {
+    await addDoc(collection(db,"joinRequests"),{
+      name:String(values.get("name")).trim(),
+      username:String(values.get("username")).trim(),
+      profession:String(values.get("profession")).trim(),
+      about:String(values.get("about")).trim(),
+      createdAt:serverTimestamp(),
+      status:"pending"
+    });
+    joinStepForm.hidden=true;
+    closeJoinModal();
+    cinema.innerHTML='<div class="loader"><div class="dot-matrix" id="joinDots"></div><div class="loader-title">GETTING YOUR NEXT CHAPTER READY</div><div class="loader-tag">IT’S NOT JUST A GC.<br><span>IT’S A LEGACY.</span></div><div class="progress"></div></div>';
+    const joinDots=document.getElementById("joinDots");for(let i=0;i<35;i++){const dot=document.createElement("i");joinDots.appendChild(dot)}
+    cinema.classList.add("active");cinema.setAttribute("aria-hidden","false");
+    window.setTimeout(()=>{
+      cinema.classList.remove("active");cinema.setAttribute("aria-hidden","true");
+      joinStepDone.hidden=false;joinModal.classList.add("open");document.body.style.overflow="hidden";
+    },2800);
+  } catch(error) {
+    console.error("Firebase join submission failed:",error);
+    errorBox.textContent="We couldn't save your request. Please try again in a moment.";
+    errorBox.hidden=false;
+  } finally {
+    submitButton.disabled=false;
+    submitButton.innerHTML='CONTINUE <span>↗</span>';
+  }
+});
+document.getElementById("finalJoinButton").addEventListener("click",()=>{
+  // Opens the supplied Instagram group invitation. Instagram still requires the visitor
+  // to tap Join / Request to join in its own interface; a website cannot submit that for them.
+  window.location.href=LEGACY_CONFIG.joinInvitationUrl;
+});
+
+
+// Cinematic intro: 14 LEGACY words fly in from different screen edges,
+// then the animated dot-matrix loading screen appears.
+const cinema=document.getElementById("cinema");
+const directions=[
+ ["-120vw","-55vh","-18deg"],["120vw","-40vh","15deg"],["-115vw","45vh","12deg"],["115vw","50vh","-14deg"],
+ ["0vw","-120vh","22deg"],["0vw","120vh","-20deg"],["-100vw","0vh","8deg"],["100vw","0vh","-8deg"],
+ ["-85vw","-80vh","-24deg"],["85vw","-75vh","18deg"],["-90vw","70vh","14deg"],["90vw","75vh","-16deg"],
+ ["0vw","-100vh","9deg"],["0vw","100vh","-9deg"]
+];
+function closeCinema(){if(!cinema.classList.contains("active"))return;cinema.classList.remove("active");cinema.setAttribute("aria-hidden","true");cinema.innerHTML='<div class="loader"><div class="dot-matrix" id="dots"></div><div class="loader-title">LOADING YOUR NEXT CHAPTER</div><div class="loader-tag">IT’S NOT JUST A GC.<br><span>IT’S A LEGACY.</span></div><div class="progress"></div></div>'}
+let introBusy=false;
+document.getElementById("begin").addEventListener("click",()=>{
+  if(introBusy)return;introBusy=true;cinema.innerHTML="";
+  cinema.classList.add("active");cinema.setAttribute("aria-hidden","false");
+  directions.slice(0,LEGACY_CONFIG.animation.introWords).forEach((d,i)=>{
+    const word=document.createElement("div");word.className="burst-word";word.textContent="LEGACY";
+    word.style.setProperty("--sx",d[0]);word.style.setProperty("--sy",d[1]);word.style.setProperty("--rot",d[2]);
+    word.style.animationDelay=(i*.095)+"s";cinema.appendChild(word);
+  });
+  const wait=LEGACY_CONFIG.animation.introWords*95+1050;
+  window.setTimeout(()=>{
+    cinema.innerHTML='<div class="loader"><div class="dot-matrix" id="dots"></div><div class="loader-title">LOADING YOUR NEXT CHAPTER</div><div class="loader-tag">IT’S NOT JUST A GC.<br><span>IT’S A LEGACY.</span></div><div class="progress"></div></div>';
+    const dots=document.getElementById("dots");for(let i=0;i<35;i++){const dot=document.createElement("i");dots.appendChild(dot)}
+  },wait);
+  window.setTimeout(()=>{
+    cinema.classList.remove("active");cinema.setAttribute("aria-hidden","true");introBusy=false;
+    document.getElementById("chill").scrollIntoView({behavior:"smooth"});
+  },wait+LEGACY_CONFIG.animation.introDurationMs);
+});
+
+// Reveal animations as content enters view
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add("show");revealObserver.unobserve(entry.target)}
+}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+</script>
+</body>
+</html>
